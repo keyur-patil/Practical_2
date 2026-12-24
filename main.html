@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmic Oddities &amp; Pocket Almanac</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #fffdf9;
+      --ink: #1b222c;
+      --muted: #556070;
+      --accent: #255c69;
+      --accent-soft: #e4eff2;
+      --warm: #b5532b;
+      --border: #ded8cc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #173742 0%, #255c69 100%);
+      color: #ffffff;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0 auto 1.5rem;
+      max-width: 36rem;
+      color: #dcebf0;
+      font-size: 1.05rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #ffffff;
+      color: #173742;
+      border: none;
+      border-radius: 999px;
+      padding: 0.7rem 1.35rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #e4eff2;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-secondary:hover {
+      background: #1c4752;
+    }
+
+    main {
+      max-width: 56rem;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(27, 34, 44, 0.04);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .fact-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin: 1rem 0;
+      font-size: 1.02rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .tile {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      background: #faf8f3;
+    }
+
+    .tile h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      color: var(--warm);
+    }
+
+    .tile p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #f4e6df;
+      color: var(--warm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="badge">Random Curiosity Generator</span>
+    <h1>Cosmic Oddities &amp; Pocket Almanac</h1>
+    <p>A self-contained sample HTML page packed with bite-sized facts, interactive prompts, and clean responsive styling.</p>
+    <button class="btn" id="shuffle-fact-btn" type="button">Show Another Fact</button>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Random Fact of the Moment</h2>
+      <div class="fact-box" id="fact-display">
+        A day on Venus is longer than a year on Venus—it takes about 243 Earth days to rotate once on its axis, but only about 225 Earth days to orbit the Sun.
+      </div>
+      <div class="controls">
+        <button class="btn btn-secondary" id="copy-fact-btn" type="button">Copy Fact</button>
+        <span id="status-msg" style="color: var(--muted); font-size: 0.9rem;"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Quick Field Notes</h2>
+      <div class="grid">
+        <div class="tile">
+          <h3>Neutron Stars</h3>
+          <p>A single teaspoon of neutron-star matter would weigh around a billion tons on Earth due to extreme density.</p>
+        </div>
+        <div class="tile">
+          <h3>Voyager 1</h3>
+          <p>Launched in 1977, it became the first human-made spacecraft to enter interstellar space in 2012.</p>
+        </div>
+        <div class="tile">
+          <h3>Saturn&rsquo;s Hexagon</h3>
+          <p>A persistent six-sided jet stream circles Saturn&rsquo;s north pole, spanning roughly 29,000 kilometers across.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Generated sample HTML document &bull; Ready to open in any browser.
+  </footer>
+
+  <script>
+    const facts = [
+      "A day on Venus is longer than a year on Venus—it takes about 243 Earth days to rotate once on its axis, but only about 225 Earth days to orbit the Sun.",
+      "Light from the Sun takes roughly 8 minutes and 20 seconds to reach Earth.",
+      "Olympus Mons on Mars is the tallest volcano in the solar system, standing nearly two and a half times the height of Mount Everest above mean datum.",
+      "Jupiter has a magnetic field roughly 14 times stronger than Earth's at its equator.",
+      "Space is not completely empty; even interstellar space contains sparse hydrogen atoms, dust, and cosmic radiation."
+    ];
+
+    let index = 0;
+    const factDisplay = document.getElementById("fact-display");
+    const statusMsg = document.getElementById("status-msg");
+    const shuffleBtn = document.getElementById("shuffle-fact-btn");
+    const copyBtn = document.getElementById("copy-fact-btn");
+
+    shuffleBtn.addEventListener("click", () => {
+      let next = Math.floor(Math.random() * facts.length);
+      if (next === index) {
+        next = (index + 1) % facts.length;
+      }
+      index = next;
+      factDisplay.textContent = facts[index];
+      statusMsg.textContent = "";
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const text = factDisplay.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        statusMsg.textContent = "Copied to clipboard.";
+      } catch {
+        statusMsg.textContent = "Select the text above to copy.";
+      }
+    });
+  </script>
+</body>
+</html>
